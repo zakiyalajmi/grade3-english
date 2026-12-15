@@ -260,7 +260,38 @@ loadUnits();
 <section class="panel" id="plans" hidden>
 <h2>🗓️ الخطط الأسبوعية</h2>
 <p>Weekly Plans</p>
-<p>ستضاف الخطط قريبًا 🌟</p>
+ 
+<div id="week-list"></div>
+
+<script>
+async function loadWeeks(){
+  const list = document.getElementById('week-list');
+
+  for(let i=1; i<=40; i++){
+    for(const ext of ['jpg','png','webp','jpeg']){
+      const file = 'Week'+i+'.'+ext;
+
+      try{
+        const response = await fetch(file,{method:'HEAD'});
+
+        if(response.ok){
+          const link = document.createElement('a');
+          link.href = file;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = '📅 خطة الأسبوع '+i;
+          link.style.display = 'block';
+          link.style.margin = '10px auto';
+          list.appendChild(link);
+          break;
+        }
+      }catch(e){}
+    }
+  }
+}
+loadWeeks();
+</script>
+
 <button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
 </section>
 
