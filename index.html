@@ -227,12 +227,29 @@ Teacher Zakiya AL Ajmi
 </div>
 </main>
 
-<section class="panel" id="summaries" hidden>
-<h2>📚 ملخصات المنهج</h2>
-<p>Unit Summaries</p>
-<a href="Unit1.pdf" target="_blank" rel="noopener">
-📘 Unit 1 - ملخص الوحدة الأولى
-</a>
+
+<div id="unit-list"></div>
+<script>
+async function loadUnits(){
+const list=document.getElementById('unit-list');
+for(let i=1;i<=12;i++){
+const file='Unit'+i+'.pdf';
+try{
+const response=await fetch(file,{method:'HEAD'});
+if(response.ok){
+const link=document.createElement('a');
+link.href=file;
+link.target='_blank';
+link.rel='noopener';
+link.textContent='📘 Unit '+i;
+list.appendChild(link);
+}
+}catch(e){}
+}
+}
+loadUnits();
+</script>
+
 <button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
 </section>
 
