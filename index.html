@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Learning Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#fffaf1;
+color:#354665;
+text-align:center;
+}
+.hero{
+background:linear-gradient(150deg,#d8efff,#eee5ff);
+padding:25px 15px 35px;
+border-radius:0 0 40% 15%;
+}
+.schoolname{
+font-size:16px;
+font-weight:bold;
+}
+h1{
+font-size:36px;
+line-height:1.2;
+margin:8px 0 18px;
+color:#46528b;
+}
+.grade{
+display:inline-block;
+background:#fff3c5;
+border:3px solid white;
+border-radius:30px;
+padding:10px 25px;
+font-weight:bold;
+font-size:20px;
+}
+.teacher{
+font-size:15px;
+margin-bottom:0;
+}
+.welcome{
+padding:20px 10px 5px;
+}
+.welcome h2{
+margin:5px;
+color:#46528b;
+}
+.tiles{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+padding:20px;
+max-width:950px;
+margin:auto;
+}
+.tile{
+font-family:inherit;
+border:3px solid white;
+border-radius:25px;
+padding:25px 8px;
+box-shadow:0 6px 0 #d8d6d055;
+cursor:pointer;
+color:#354665;
+transition:transform .2s;
+}
+.tile:hover{
+transform:translateY(-5px);
+}
+.tile span{
+font-size:48px;
+display:block;
+margin-bottom:12px;
+}
+.tile b{
+font-size:17px;
+display:block;
+margin:6px;
+}
+.tile small{
+font-size:13px;
+}
+.panel{
+max-width:800px;
+margin:25px auto;
+background:white;
+border-radius:25px;
+padding:30px 15px;
+}
+.panel a{
+display:block;
+padding:15px;
+margin:15px;
+background:#e4edff;
+color:#46528b;
+border-radius:15px;
+text-decoration:none;
+}
+.back{
+border:0;
+border-radius:25px;
+background:#46528b;
+color:white;
+padding:14px 25px;
+font-size:15px;
+cursor:pointer;
+}
+footer{
+font-size:13px;
+padding:25px;
+line-height:1.8;
+color:#75819b;
+}
+[hidden]{
+display:none!important;
+}
+@media(min-width:750px){
+.tiles{
+grid-template-columns:repeat(3,1fr);
+}
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="schoolname">
+مدرسة الكوكبة للصفوف ( ١ - ٤ )
+</div>
+
+<svg viewBox="0 0 300 125" style="width:100%;max-width:380px">
+
+<g fill="#ffffff">
+<ellipse cx="40" cy="40" rx="30" ry="13"/>
+<circle cx="38" cy="28" r="17"/>
+<ellipse cx="263" cy="55" rx="30" ry="13"/>
+<circle cx="262" cy="43" r="18"/>
+</g>
+
+<g fill="none" stroke-width="9" stroke-linecap="round">
+<path d="M92 76 A58 58 0 0 1 208 76" stroke="#f5a4b5"/>
+<path d="M102 76 A48 48 0 0 1 198 76" stroke="#ffd29a"/>
+<path d="M112 76 A38 38 0 0 1 188 76" stroke="#ffe89c"/>
+<path d="M122 76 A28 28 0 0 1 178 76" stroke="#a7dcca"/>
+</g>
+
+<g fill="#ffcf62">
+<path d="M57 64l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z"/>
+<path d="M240 9l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z"/>
+</g>
+
+<g transform="translate(109 76) rotate(-8)">
+<rect width="42" height="45" rx="5" fill="#a8c8ed"/>
+<rect x="5" y="5" width="32" height="34" rx="3" fill="white"/>
+<path d="M12 14h19M12 21h19M12 28h12" stroke="#a8c8ed" stroke-width="3"/>
+</g>
+
+<g transform="translate(164 75) rotate(18)">
+<rect width="11" height="40" rx="2" fill="#f6bf60"/>
+<path d="M0 40h11l-5.5 12z" fill="#d6b197"/>
+<rect width="11" height="8" rx="2" fill="#e6a0af"/>
+</g>
+
+</svg>
+
+<h1 dir="ltr">
+English Learning<br>Adventure
+</h1>
+
+<div class="grade">⭐ Grade 3 ⭐</div>
+
+<p class="teacher">
+Teacher Zakiya AL Ajmi
+</p>
+
+</header>
+
+<main id="home">
+
+<div class="welcome">
+<h2 dir="ltr">Hello, Little Stars! 🌟</h2>
+<p>هيا نتعلم ونلعب ونكتشف معًا!</p>
+</div>
+
+<div class="tiles">
+
+<button class="tile" style="background:#e4edff" onclick="show('summaries')">
+<span>📚</span>
+<b>ملخصات المنهج</b>
+<small>Unit Summaries</small>
+</button>
+
+<button class="tile" style="background:#e1f4df" onclick="show('plans')">
+<span>🗓️</span>
+<b>الخطط الأسبوعية</b>
+<small>Weekly Plans</small>
+</button>
+
+<button class="tile" style="background:#ffedcd" onclick="show('videos')">
+<span>🎬</span>
+<b>الفيديوهات التعليمية</b>
+<small>Learning Videos</small>
+</button>
+
+<button class="tile" style="background:#eae1fa" onclick="show('books')">
+<span>📖</span>
+<b>الكتب المدرسية</b>
+<small>School Books</small>
+</button>
+
+<button class="tile" style="background:#fbe1e8" onclick="show('worksheets')">
+<span>✏️</span>
+<b>أوراق العمل</b>
+<small>Worksheets</small>
+</button>
+
+<button class="tile" style="background:#d9f1ef" onclick="show('games')">
+<span>🎮</span>
+<b>الألعاب التعليمية</b>
+<small>Fun Games</small>
+</button>
+
+</div>
+</main>
+
+<section class="panel" id="summaries" hidden>
+<h2>📚 ملخصات المنهج</h2>
+<p>Unit Summaries</p>
+<p>ستضاف الملخصات قريبًا 🌟</p>
+<button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
+</section>
+
+<section class="panel" id="plans" hidden>
+<h2>🗓️ الخطط الأسبوعية</h2>
+<p>Weekly Plans</p>
+<p>ستضاف الخطط قريبًا 🌟</p>
+<button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
+</section>
+
+<section class="panel" id="videos" hidden>
+<h2>🎬 الفيديوهات التعليمية</h2>
+<p>Learning Videos</p>
+<p>ستضاف الفيديوهات قريبًا 🌟</p>
+<button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
+</section>
+
+<section class="panel" id="books" hidden>
+<h2>📖 الكتب المدرسية</h2>
+<p>School Books</p>
+<p>ستضاف الكتب قريبًا 🌟</p>
+<button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
+</section>
+
+<section class="panel" id="worksheets" hidden>
+<h2>✏️ أوراق العمل</h2>
+<p>Worksheets</p>
+<p>ستضاف أوراق العمل قريبًا 🌟</p>
+<button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
+</section>
+
+<section class="panel" id="games" hidden>
+<h2>🎮 الألعاب التعليمية</h2>
+<p>Fun Games</p>
+
+<a href="https://wordwall.net/resource/102654059" target="_blank" rel="noopener">
+Unit 4 - Vocabulary 🎮
+</a>
+
+<button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
+</section>
+
+<footer>
+Made with love for our little learners 💗
+<br>
+Designed by Teacher Zakiya AL Ajmi
+<br>
+Academic Year 2026 - 2027
+</footer>
+
+<script>
+function show(id){
+document.getElementById('home').hidden=true;
+document.querySelectorAll('.panel').forEach(function(p){
+p.hidden=true;
+});
+document.getElementById(id).hidden=false;
+window.scrollTo(0,0);
+}
+
+function goHome(){
+document.querySelectorAll('.panel').forEach(function(p){
+p.hidden=true;
+});
+document.getElementById('home').hidden=false;
+window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
