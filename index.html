@@ -254,7 +254,7 @@ async function loadStudents(){
 
     const works = files.filter(file =>
       file.type === 'file' &&
-      /^Student.*\.(jpg|jpeg|png|webp|mp4)$/i.test(file.name)
+      /^Student.*\.(jpg|jpeg|png|webp|mp4|pdf)$/i.test(file.name)
     );
 
     for(const file of works){
@@ -263,6 +263,27 @@ async function loadStudents(){
         .replace(/^Student[-_ ]*/i,'')
         .replace(/\.[^.]+$/,'');
       list.appendChild(title);
+
+if(/\.pdf$/i.test(file.name)){
+  const pdf = document.createElement('iframe');
+  pdf.src = encodeURIComponent(file.name);
+  pdf.style.width = '100%';
+  pdf.style.height = '500px';
+  pdf.style.border = 'none';
+  pdf.style.borderRadius = '15px';
+  pdf.loading = 'lazy';
+  list.appendChild(pdf);
+
+  const link = document.createElement('a');
+  link.href = encodeURIComponent(file.name);
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = '📄 فتح الملف بالكامل';
+  link.style.display = 'block';
+  link.style.marginBottom = '25px';
+  list.appendChild(link);
+  continue;
+}
 
       const media = document.createElement(
         /\.mp4$/i.test(file.name) ? 'video' : 'img'
