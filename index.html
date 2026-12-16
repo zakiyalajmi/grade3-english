@@ -303,7 +303,57 @@ loadWeeks();
 <section class="panel" id="videos" hidden>
 <h2>🎬 الفيديوهات التعليمية</h2>
 <p>Learning Videos</p>
-<p>ستضاف الفيديوهات قريبًا 🌟</p>
+
+<div id="video-list"></div>
+
+<script>
+async function loadVideos(){
+  const list = document.getElementById('video-list');
+
+  try{
+    const response = await fetch(
+      'https://api.github.com/repos/zakiyalajmi/grade3-english/contents/'
+    );
+
+    if(!response.ok) throw new Error();
+
+    const files = await response.json();
+
+    const videos = files.filter(file =>
+      file.type === 'file' &&
+      /\.mp4$/i.test(file.name)
+    );
+
+    for(const file of videos){
+      const title = document.createElement('h3');
+      title.textContent = file.name.replace(/\.mp4$/i,'');
+      list.appendChild(title);
+
+      const video = document.createElement('video');
+      video.src = encodeURIComponent(file.name);
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.style.width = '100%';
+      video.style.maxWidth = '650px';
+      video.style.borderRadius = '15px';
+      video.style.marginBottom = '25px';
+
+      list.appendChild(video);
+    }
+
+    if(videos.length === 0){
+      list.textContent = 'ستضاف الفيديوهات قريباً';
+    }
+
+  }catch(e){
+    list.textContent = 'تعذر تحميل الفيديوهات، يرجى تحديث الصفحة';
+  }
+}
+
+loadVideos();
+</script>
+
 <button class="back" onclick="goHome()">العودة للرئيسية 🏠</button>
 </section>
 
